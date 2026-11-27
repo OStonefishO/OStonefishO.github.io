@@ -27,8 +27,8 @@
   var hash = location.hash || '';
 
   // 带 token 的回调（登录 / 重置密码）→ 交给账号中转站处理
-  if (hash.indexOf('access_token=') !== -1) {
-    location.replace(AUTH + hash);
+  if (hash.indexOf('access_token=') !== -1 || hash.indexOf('code=') !== -1) {
+    location.replace(AUTH + (hash || location.search));
     return;
   }
   // 其他情况 → 主站
